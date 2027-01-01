@@ -114,7 +114,7 @@ jobs:
     # Any future bump of the module's "go" directive needs the same check: does the
     # pinned golangci-lint's own build version cover it.
     - name: golangci-lint
-      uses: golangci/golangci-lint-action@v9
+      uses: golangci/golangci-lint-action@v10
       with:
         version: v2.13
 
@@ -122,7 +122,7 @@ jobs:
     # default pass above never compiles util_safe.go at all. It went unbuilt long enough
     # to stop compiling once already. Lint it the same way the tests run it: twice.
     - name: golangci-lint with the safe build tag
-      uses: golangci/golangci-lint-action@v9
+      uses: golangci/golangci-lint-action@v10
       with:
         version: v2.13
         args: --build-tags safe
@@ -133,13 +133,13 @@ jobs:
     # directory. _examples and _benchmarks are excluded by path in that file: they are
     # sample and comparison code, already covered by `go vet` in the test job.
     - name: golangci-lint the book generator
-      uses: golangci/golangci-lint-action@v9
+      uses: golangci/golangci-lint-action@v10
       with:
         version: v2.13
         working-directory: book
 
     - name: golangci-lint the brand generator
-      uses: golangci/golangci-lint-action@v9
+      uses: golangci/golangci-lint-action@v10
       with:
         version: v2.13
         working-directory: brand
